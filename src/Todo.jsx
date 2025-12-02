@@ -1,8 +1,8 @@
-
 import React, { useState } from "react";
-import todo from './assets/todo.jpeg';
+import todo from "./assets/todo.jpeg";
+
 const Todo = () => {
-    const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState("");
   const [editingIndex, setEditingIndex] = useState(null);
   const [updatedText, setUpdatedText] = useState("");
@@ -63,15 +63,16 @@ const Todo = () => {
       className="min-h-screen flex items-center justify-center p-4 w-full bg-cover bg-center"
       style={{
         backgroundImage: `linear-gradient(rgba(0,0,139,0.92), rgba(0,0,205,0.91)), url(${todo})`,
-         backgroundSize: 'cover',
-          backgroundPosition: 'center',
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
-      <div className="w-full max-w-lg bg-white/90 shadow-lg rounded-xl p-6">
+      <div className="w-full lg:w-1/2 bg-white/90 shadow-lg rounded-xl p-6">
         <h1 className="text-2xl font-bold text-center mb-6 text-blue-600">
           TO-DO LIST APP
         </h1>
 
+        {/* Input Section */}
         <div className="flex gap-2 mb-4">
           <input
             type="text"
@@ -91,12 +92,13 @@ const Todo = () => {
           </button>
         </div>
 
+        {/* Task List */}
         <ol className="space-y-3">
           {tasks.map((task, index) => (
             <li
               key={index}
-              className="flex items-center justify-between bg-gray-50 
-                         px-4 py-2 rounded-lg shadow-sm border"
+              className="flex flex-wrap items-start w-full justify-between bg-gray-50 
+                         px-4 py-3 rounded-lg shadow-sm border"
             >
               {editingIndex === index ? (
                 <input
@@ -107,10 +109,13 @@ const Todo = () => {
                              focus:ring-2 focus:ring-green-400 focus:outline-none mr-2"
                 />
               ) : (
-                <span className="text-gray-800">{task}</span>
+                <span className="text-gray-800 break-words flex-1 mr-2">
+                  {task}
+                </span>
               )}
 
-              <div className="flex gap-2">
+              {/* Buttons */}
+              <div className="flex gap-2 flex-wrap mt-2 md:mt-0">
                 {editingIndex === index ? (
                   <button
                     onClick={() => saveUpdate(index)}
@@ -158,7 +163,7 @@ const Todo = () => {
         </ol>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Todo
+export default Todo;
